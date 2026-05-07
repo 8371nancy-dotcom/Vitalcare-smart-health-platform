@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<!-- saved from url=(0118)file:///C:/Users/8371n/AppData/Local/Temp/MicrosoftEdgeDownloads/5ea92ab3-a232-4310-ab31-1f2bf7aa9be8/index%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalCare – Smart Health Platform</title>
+  <link href="./VitalCare – Smart Health Platform_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f4ef;
+      --surface: #ffffff;
+      --card: #e8f0e7;
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --green-pale: #b7e4c7;
+      --accent: #e76f51;
+      --text: #1a2e1a;
+      --muted: #5a7a5a;
+      --border: #c8dfc8;
+      --shadow: 0 4px 32px rgba(45,106,79,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(240,244,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+    }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--green); display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+    .nav-logo span { background: var(--green); color: #fff; border-radius: 8px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.9rem; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-cta { background: var(--green); color: #fff; border: none; border-radius: 24px; padding: 0.45rem 1.2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--green-light); }
+
+    /* PAGES */
+    .page { display: none; padding-top: 64px; min-height: 100vh; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── HOME PAGE ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 4rem 4rem 2rem; gap: 3rem; max-width: 1200px; margin: 0 auto;
+    }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--green-pale); color: var(--green); border-radius: 24px; padding: 0.3rem 1rem; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.2rem; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: 3.8rem; line-height: 1.1; color: var(--text); margin-bottom: 1.2rem; }
+    .hero h1 em { color: var(--green); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; max-width: 480px; }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--green); color: #fff; border: none; border-radius: 32px; padding: 0.75rem 2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+    .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,106,79,0.3); }
+    .btn-secondary { background: transparent; color: var(--green); border: 2px solid var(--green); border-radius: 32px; padding: 0.75rem 2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+    .btn-secondary:hover { background: var(--green-pale); }
+
+    .hero-visual { position: relative; }
+    .health-card {
+      background: #fff; border-radius: 24px; padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1rem;
+      border: 1px solid var(--border); animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .health-card:nth-child(2) { animation-delay: 1.5s; }
+    .card-row { display: flex; align-items: center; gap: 1rem; }
+    .card-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .card-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .card-val { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+    .pulse-bar { display: flex; gap: 3px; align-items: flex-end; margin-top: 0.5rem; }
+    .pulse-bar div { width: 6px; border-radius: 3px; background: var(--green-light); animation: pulse 1s ease-in-out infinite alternate; }
+    .pulse-bar div:nth-child(1){height:12px; animation-delay:0s}
+    .pulse-bar div:nth-child(2){height:24px; animation-delay:0.1s}
+    .pulse-bar div:nth-child(3){height:18px; animation-delay:0.2s}
+    .pulse-bar div:nth-child(4){height:32px; animation-delay:0.3s}
+    .pulse-bar div:nth-child(5){height:20px; animation-delay:0.4s}
+    .pulse-bar div:nth-child(6){height:14px; animation-delay:0.5s}
+    .pulse-bar div:nth-child(7){height:28px; animation-delay:0.6s}
+    @keyframes pulse { from{opacity:0.5} to{opacity:1} }
+    .badge { display: inline-block; background: #e8f5e9; color: #2d6a4f; border-radius: 12px; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; margin-top: 0.3rem; }
+    .badge.warn { background: #fff3e0; color: #e65100; }
+
+    /* STATS ROW */
+    .stats-row { display: flex; gap: 0; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stat { flex: 1; padding: 2rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--green); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* FEATURES GRID */
+    .section { padding: 4rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--text); margin-bottom: 0.5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .feature-card {
+      background: var(--surface); border-radius: 20px; padding: 1.8rem;
+      border: 1px solid var(--border); transition: all 0.25s; cursor: pointer;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--green-light); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+    .feature-link { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--green); font-size: 0.85rem; font-weight: 600; margin-top: 1rem; cursor: pointer; text-decoration: none; }
+    .feature-link:hover { color: var(--accent); }
+
+    /* ── DASHBOARD PAGE ── */
+    .dashboard-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 2rem 1rem; }
+    .sidebar-user { text-align: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 0.5rem; }
+    .sidebar-user h4 { font-weight: 600; font-size: 0.95rem; }
+    .sidebar-user p { font-size: 0.78rem; color: var(--muted); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sidebar-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0.8rem; border-radius: 12px; cursor: pointer; font-size: 0.88rem; font-weight: 500; color: var(--muted); transition: all 0.15s; }
+    .sidebar-item:hover, .sidebar-item.active { background: var(--green-pale); color: var(--green); }
+    .sidebar-item .ico { font-size: 1.1rem; }
+
+    .dash-content { padding: 2rem; overflow-y: auto; }
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .dash-header h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; }
+    .greeting-badge { background: var(--green-pale); color: var(--green); border-radius: 24px; padding: 0.3rem 1rem; font-size: 0.85rem; font-weight: 600; }
+    .vitals-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .vital-card { background: var(--surface); border-radius: 18px; padding: 1.2rem; border: 1px solid var(--border); }
+    .vital-card .v-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .vital-card .v-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .vital-card .v-val { font-size: 1.6rem; font-weight: 700; color: var(--green); }
+    .vital-card .v-status { font-size: 0.75rem; margin-top: 0.2rem; }
+    .v-normal { color: #388e3c; } .v-warn { color: #e65100; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .dash-card { background: var(--surface); border-radius: 18px; padding: 1.4rem; border: 1px solid var(--border); }
+    .dash-card h4 { font-weight: 600; margin-bottom: 1rem; }
+    .med-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .med-item:last-child { border-bottom: none; }
+    .med-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .med-dot.taken { background: #ccc; }
+    .med-info { flex: 1; }
+    .med-name { font-size: 0.88rem; font-weight: 600; }
+    .med-time { font-size: 0.75rem; color: var(--muted); }
+    .med-btn { background: var(--green-pale); color: var(--green); border: none; border-radius: 8px; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .med-btn:hover { background: var(--green); color: #fff; }
+
+    .activity-bar { display: flex; align-items: flex-end; gap: 8px; height: 80px; margin: 0.5rem 0; }
+    .a-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--green-pale); position: relative; cursor: pointer; transition: background 0.2s; }
+    .a-bar:hover { background: var(--green-light); }
+    .a-bar.today { background: var(--green); }
+    .a-label { display: flex; gap: 8px; justify-content: space-between; }
+    .a-label span { flex: 1; text-align: center; font-size: 0.7rem; color: var(--muted); }
+
+    .appt-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem; background: var(--card); border-radius: 12px; margin-bottom: 0.5rem; }
+    .appt-time { font-size: 0.75rem; font-weight: 700; color: var(--green); background: var(--surface); border-radius: 8px; padding: 0.3rem 0.5rem; text-align: center; min-width: 52px; }
+    .appt-info { flex: 1; }
+    .appt-name { font-size: 0.88rem; font-weight: 600; }
+    .appt-type { font-size: 0.75rem; color: var(--muted); }
+    .appt-action { background: var(--green); color: #fff; border: none; border-radius: 8px; padding: 0.25rem 0.7rem; font-size: 0.75rem; cursor: pointer; }
+
+    /* ── APPOINTMENTS PAGE ── */
+    .appt-page { padding: 2.5rem 4rem; max-width: 1000px; margin: 0 auto; }
+    .appt-page h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    .form-card { background: var(--surface); border-radius: 20px; padding: 2rem; border: 1px solid var(--border); margin-top: 1.5rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 0.65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      color: var(--text); transition: border 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-full { grid-column: 1 / -1; }
+    .submit-btn { background: var(--green); color: #fff; border: none; border-radius: 24px; padding: 0.8rem 2.5rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; transition: all 0.2s; }
+    .submit-btn:hover { background: var(--green-light); }
+    .appt-list { margin-top: 2rem; }
+    .appt-list h3 { font-weight: 600; margin-bottom: 1rem; }
+    .appt-list-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 1rem; }
+    .appt-list-item .date-badge { background: var(--green); color: #fff; border-radius: 12px; padding: 0.4rem 0.8rem; font-size: 0.8rem; font-weight: 700; text-align: center; min-width: 64px; }
+    .appt-details { flex: 1; }
+    .appt-details .doc { font-weight: 600; font-size: 0.95rem; }
+    .appt-details .spec { font-size: 0.8rem; color: var(--muted); }
+    .status-badge { border-radius: 12px; padding: 0.25rem 0.8rem; font-size: 0.75rem; font-weight: 600; }
+    .status-confirmed { background: #e8f5e9; color: #2d6a4f; }
+    .status-pending { background: #fff3e0; color: #e65100; }
+    .delete-btn { background: #ffebee; color: #c62828; border: none; border-radius: 8px; padding: 0.25rem 0.6rem; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
+    .delete-btn:hover { background: #c62828; color: #fff; }
+
+    /* ── RECORDS PAGE ── */
+    .records-page { padding: 2.5rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .records-page h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 1.5rem; }
+    .records-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+    .tab-btn { background: var(--surface); border: 1.5px solid var(--border); border-radius: 24px; padding: 0.45rem 1.2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); transition: all 0.2s; }
+    .tab-btn.active, .tab-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .records-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .record-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; transition: all 0.2s; cursor: pointer; }
+    .record-card:hover { box-shadow: var(--shadow); border-color: var(--green-light); }
+    .record-type { font-size: 0.75rem; font-weight: 600; color: var(--green); background: var(--green-pale); border-radius: 8px; padding: 0.2rem 0.6rem; display: inline-block; margin-bottom: 0.6rem; }
+    .record-title { font-weight: 600; margin-bottom: 0.3rem; }
+    .record-date { font-size: 0.8rem; color: var(--muted); }
+    .record-doc { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+    .upload-zone { border: 2px dashed var(--border); border-radius: 16px; padding: 2.5rem; text-align: center; cursor: pointer; transition: border 0.2s; margin-bottom: 2rem; }
+    .upload-zone:hover { border-color: var(--green); }
+    .upload-zone .ico { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .upload-zone p { color: var(--muted); font-size: 0.9rem; }
+    .upload-zone span { color: var(--green); font-weight: 600; }
+
+    /* ── AI SYMPTOM CHECKER ── */
+    .ai-page { padding: 2.5rem 4rem; max-width: 860px; margin: 0 auto; }
+    .ai-page h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+    .chat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; height: 420px; overflow-y: auto; padding: 1.2rem; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.8rem; }
+    .chat-msg { max-width: 80%; padding: 0.75rem 1rem; border-radius: 16px; font-size: 0.9rem; line-height: 1.5; }
+    .chat-msg.bot { background: var(--green-pale); color: var(--text); border-bottom-left-radius: 4px; align-self: flex-start; }
+    .chat-msg.user { background: var(--green); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 0.8rem; }
+    .chat-input { flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 32px; padding: 0.75rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border 0.2s; }
+    .chat-input:focus { border-color: var(--green); }
+    .send-btn { background: var(--green); color: #fff; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+    .send-btn:hover { background: var(--green-light); }
+    .symptom-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .chip { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 0.35rem 0.9rem; font-size: 0.82rem; cursor: pointer; font-weight: 500; transition: all 0.15s; }
+    .chip:hover { background: var(--green); color: #fff; border-color: var(--green); }
+    .disclaimer { background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px; padding: 0.8rem 1rem; font-size: 0.82rem; color: #795548; margin-top: 1rem; }
+
+    /* ── PHARMACY PAGE ── */
+    .pharm-page { padding: 2.5rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .pharm-page h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 1.5rem; }
+    .search-bar { display: flex; gap: 0.8rem; margin-bottom: 2rem; }
+    .search-input { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: 32px; padding: 0.75rem 1.4rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+    .search-input:focus { border-color: var(--green); }
+    .search-btn { background: var(--green); color: #fff; border: none; border-radius: 32px; padding: 0.75rem 1.5rem; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; }
+    .meds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .med-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; transition: all 0.2s; }
+    .med-card:hover { box-shadow: var(--shadow); border-color: var(--green-light); }
+    .med-emoji { font-size: 2rem; margin-bottom: 0.6rem; }
+    .med-card h4 { font-weight: 600; margin-bottom: 0.2rem; }
+    .med-card .category { font-size: 0.78rem; color: var(--green); font-weight: 600; background: var(--green-pale); border-radius: 8px; padding: 0.15rem 0.5rem; display: inline-block; margin-bottom: 0.5rem; }
+    .med-card .desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .add-cart { background: var(--green); color: #fff; border: none; border-radius: 12px; padding: 0.4rem 1rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+    .add-cart:hover { background: var(--green-light); }
+    .cart-count { background: var(--accent); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-left: 0.3rem; }
+
+    /* ── PROFILE PAGE ── */
+    .profile-page { padding: 2.5rem 4rem; max-width: 860px; margin: 0 auto; }
+    .profile-page h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 1.5rem; }
+    .profile-header { display: flex; align-items: center; gap: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; margin-bottom: 1.5rem; }
+    .profile-avatar { width: 90px; height: 90px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 3px solid var(--green-light); }
+    .profile-info h3 { font-size: 1.3rem; font-weight: 700; }
+    .profile-info p { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+    .edit-profile-btn { margin-left: auto; background: var(--green-pale); color: var(--green); border: none; border-radius: 20px; padding: 0.5rem 1.2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; }
+    .edit-profile-btn:hover { background: var(--green); color: #fff; }
+    .profile-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .profile-section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; }
+    .profile-section h4 { font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .info-row { display: flex; justify-content: space-between; padding: 0.45rem 0; font-size: 0.88rem; }
+    .info-label { color: var(--muted); }
+    .info-val { font-weight: 600; }
+    .health-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .health-tag { background: var(--green-pale); color: var(--green); border-radius: 16px; padding: 0.25rem 0.7rem; font-size: 0.78rem; font-weight: 600; }
+    .health-tag.red { background: #ffebee; color: #c62828; }
+
+    /* ── AUTH PAGES ── */
+    .auth-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f0f4ef 60%, #b7e4c7 100%);
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .auth-box {
+      background: #fff; border-radius: 28px; padding: 2.8rem 2.4rem;
+      width: 100%; max-width: 440px; box-shadow: 0 16px 64px rgba(45,106,79,0.18);
+      border: 1px solid var(--border); position: relative;
+    }
+    .auth-logo { text-align: center; margin-bottom: 1.8rem; }
+    .auth-logo .mark { background: var(--green); color: #fff; border-radius: 16px; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .auth-logo h1 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--green); }
+    .auth-logo p { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+    .auth-tabs { display: flex; background: var(--bg); border-radius: 16px; padding: 4px; margin-bottom: 1.8rem; }
+    .auth-tab { flex: 1; text-align: center; padding: 0.55rem; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--muted); transition: all 0.2s; border: none; background: transparent; font-family: 'DM Sans', sans-serif; }
+    .auth-tab.active { background: #fff; color: var(--green); box-shadow: 0 2px 8px rgba(45,106,79,0.12); }
+    .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+    .auth-form .form-group { gap: 0.35rem; }
+    .auth-form input { background: var(--bg); }
+    .auth-submit { background: var(--green); color: #fff; border: none; border-radius: 24px; padding: 0.85rem; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; margin-top: 0.4rem; }
+    .auth-submit:hover { background: var(--green-light); transform: translateY(-2px); }
+    .auth-error { background: #ffebee; color: #c62828; border-radius: 10px; padding: 0.6rem 0.9rem; font-size: 0.85rem; font-weight: 500; display: none; }
+    .auth-divider { text-align: center; color: var(--muted); font-size: 0.82rem; margin: 0.2rem 0; }
+    .demo-hint { background: var(--green-pale); border-radius: 12px; padding: 0.7rem 1rem; font-size: 0.82rem; color: var(--green); margin-top: 0.5rem; text-align: center; }
+    .demo-hint strong { font-weight: 700; }
+    /* nav avatar */
+    .nav-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--green-pale); border: 2px solid var(--green); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; }
+    .nav-user-row { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+    .nav-user-name { font-size: 0.88rem; font-weight: 600; color: var(--green); }
+    /* edit profile modal */
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 0.5rem; }
+    .edit-grid .form-group input, .edit-grid .form-group select { background: var(--bg); }
+    .edit-full { grid-column: 1 / -1; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--green); color: #fff; border-radius: 16px; padding: 0.9rem 1.5rem; font-weight: 600; font-size: 0.9rem; box-shadow: 0 8px 32px rgba(45,106,79,0.3); z-index: 999; display: none; animation: toastIn 0.3s ease; }
+    @keyframes toastIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 200; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 24px; padding: 2rem; max-width: 480px; width: 90%; box-shadow: 0 16px 64px rgba(0,0,0,0.2); position: relative; }
+    .modal h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--card); border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;padding:2rem}
+      .features-grid{grid-template-columns:1fr}
+      .vitals-grid{grid-template-columns:1fr 1fr}
+      .records-grid,.meds-grid{grid-template-columns:1fr}
+      .dashboard-layout{grid-template-columns:1fr}
+      .sidebar{display:none}
+      .appt-page,.records-page,.ai-page,.pharm-page,.profile-page{padding:1.5rem}
+      .two-col,.form-grid,.profile-sections{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage(&#39;home&#39;)"><span>💚</span> VitalCare</div>
+  <div class="nav-links">
+    <a onclick="showPage(&#39;home&#39;)" id="nav-home" class="active">Home</a>
+    <a onclick="showPage(&#39;dashboard&#39;)" id="nav-dashboard" class="">Dashboard</a>
+    <a onclick="showPage(&#39;appointments&#39;)" id="nav-appointments" class="">Appointments</a>
+    <a onclick="showPage(&#39;records&#39;)" id="nav-records" class="">Records</a>
+    <a onclick="showPage(&#39;ai&#39;)" id="nav-ai" class="">AI Checker</a>
+    <a onclick="showPage(&#39;pharmacy&#39;)" id="nav-pharmacy" class="">Pharmacy</a>
+    <a onclick="showPage(&#39;profile&#39;)" id="nav-profile" class="">Profile</a>
+  </div>
+  <div id="nav-auth-area">
+    <div class="nav-user-row" onclick="showPage(&#39;profile&#39;)">
+      <div class="nav-avatar">Ny</div>
+      <span class="nav-user-name">Nancy</span>
+    </div></div>
+</nav>
+
+<!-- AUTH OVERLAY -->
+<div class="auth-overlay" id="authOverlay" style="display: none;">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="mark">💚</div>
+      <h1>VitalCare</h1>
+      <p>Your smart health companion</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab" id="tab-login" onclick="switchAuthTab(&#39;login&#39;)">Sign In</button>
+      <button class="auth-tab active" id="tab-register" onclick="switchAuthTab(&#39;register&#39;)">Create Account</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form" style="display: none;">
+      <div class="auth-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()">
+        </div>
+        <div class="auth-error" id="login-error" style="display: none;">Invalid email or password. Please try again.</div>
+        <button class="auth-submit" onclick="doLogin()">Sign In to VitalCare</button>
+      </div>
+      <div class="demo-hint" style="margin-top:1rem">
+        🔑 Demo: <strong>demo@vitalcare.com</strong> / <strong>health123</strong>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display: block;">
+      <div class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Nancy Sharma">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="reg-phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="reg-dob">
+        </div>
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select id="reg-blood">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters">
+        </div>
+        <div class="auth-error" id="reg-error" style="display: none;">Please fill all fields correctly.</div>
+        <button class="auth-submit" onclick="doRegister()">Create My Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" style="display: none;">📂 File upload dialog opened!</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-title">✏️ Edit Profile</h3>
+    <div id="modal-body">
+    <div class="edit-grid">
+      <div class="form-group"><label>Full Name</label><input id="e-name" value="Nancy yadav"></div>
+      <div class="form-group"><label>Phone</label><input id="e-phone" value="9076048770"></div>
+      <div class="form-group"><label>City</label><input id="e-city" value=""></div>
+      <div class="form-group"><label>Gender</label>
+        <select id="e-gender">
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Height (cm)</label><input id="e-height" type="number" value=""></div>
+      <div class="form-group"><label>Weight (kg)</label><input id="e-weight" type="number" value=""></div>
+      <div class="form-group"><label>Emergency Contact Name</label><input id="e-ecname" value=""></div>
+      <div class="form-group"><label>Relation</label><input id="e-ecrel" value=""></div>
+      <div class="form-group edit-full"><label>Emergency Phone</label><input id="e-ecphone" value=""></div>
+    </div>
+    <button class="submit-btn" style="margin-top:1rem;width:100%" onclick="saveEdit()">Save Changes ✓</button>
+  </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🌿 AI-Powered Healthcare</div>
+      <h1>Your Health,<br><em>Intelligently</em><br>Managed</h1>
+      <p>VitalCare brings together smart monitoring, AI symptom analysis, digital records, and on-demand pharmacy — all in one elegant platform.</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="showPage(&#39;dashboard&#39;)">Open Dashboard</button>
+        <button class="btn-secondary" onclick="showPage(&#39;ai&#39;)">Try AI Checker</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="health-card">
+        <div class="card-row">
+          <div class="card-icon">❤️</div>
+          <div>
+            <div class="card-label">Heart Rate</div>
+            <div class="card-val">72 <small style="font-size:0.8rem;color:var(--muted)">bpm</small></div>
+          </div>
+        </div>
+        <div class="pulse-bar">
+          <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+        <span class="badge">✓ Normal</span>
+      </div>
+      <div class="health-card">
+        <div class="card-row">
+          <div class="card-icon">🩺</div>
+          <div>
+            <div class="card-label">Blood Pressure</div>
+            <div class="card-val">118<small>/76</small></div>
+          </div>
+          <div style="margin-left:auto">
+            <span class="badge">Optimal</span>
+          </div>
+        </div>
+      </div>
+      <div class="health-card">
+        <div class="card-row">
+          <div class="card-icon">😴</div>
+          <div>
+            <div class="card-label">Sleep Score</div>
+            <div class="card-val">84%</div>
+          </div>
+          <div style="margin-left:auto">
+            <span class="badge warn">↓ 6h 40m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Active Patients</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Specialist Doctors</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">AI Support</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Everything You Need</div>
+    <div class="section-sub">A complete healthcare ecosystem in your pocket</div>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showPage(&#39;dashboard&#39;)">
+        <div class="feature-icon">📊</div>
+        <h3>Health Dashboard</h3>
+        <p>Real-time vitals, medication reminders, and weekly activity tracking all in one view.</p>
+        <a class="feature-link">Explore Dashboard →</a>
+      </div>
+      <div class="feature-card" onclick="showPage(&#39;appointments&#39;)">
+        <div class="feature-icon">📅</div>
+        <h3>Smart Scheduling</h3>
+        <p>Book appointments with specialists in seconds. Get reminders and manage your calendar.</p>
+        <a class="feature-link">Book Appointment →</a>
+      </div>
+      <div class="feature-card" onclick="showPage(&#39;records&#39;)">
+        <div class="feature-icon">🗂️</div>
+        <h3>Digital Records</h3>
+        <p>All your lab reports, prescriptions, and medical history safely stored and accessible.</p>
+        <a class="feature-link">View Records →</a>
+      </div>
+      <div class="feature-card" onclick="showPage(&#39;ai&#39;)">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Symptom Checker</h3>
+        <p>Describe your symptoms and get intelligent analysis and recommendations instantly.</p>
+        <a class="feature-link">Try AI Checker →</a>
+      </div>
+      <div class="feature-card" onclick="showPage(&#39;pharmacy&#39;)">
+        <div class="feature-icon">💊</div>
+        <h3>Online Pharmacy</h3>
+        <p>Order medications, vitamins, and health products with same-day delivery to your door.</p>
+        <a class="feature-link">Shop Pharmacy →</a>
+      </div>
+      <div class="feature-card" onclick="showPage(&#39;profile&#39;)">
+        <div class="feature-icon">👤</div>
+        <h3>Health Profile</h3>
+        <p>Your complete medical profile — allergies, chronic conditions, emergency contacts.</p>
+        <a class="feature-link">View Profile →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: DASHBOARD
+═══════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="avatar">👩‍⚕️</div>
+        <h4>Nancy Sharma</h4>
+        <p>Patient ID: #VC-2891</p>
+      </div>
+      <div class="sidebar-nav">
+        <div class="sidebar-item active" onclick="showPage(&#39;dashboard&#39;)"><span class="ico">📊</span> Overview</div>
+        <div class="sidebar-item" onclick="showPage(&#39;appointments&#39;)"><span class="ico">📅</span> Appointments</div>
+        <div class="sidebar-item" onclick="showPage(&#39;records&#39;)"><span class="ico">🗂️</span> Records</div>
+        <div class="sidebar-item" onclick="showPage(&#39;ai&#39;)"><span class="ico">🤖</span> AI Checker</div>
+        <div class="sidebar-item" onclick="showPage(&#39;pharmacy&#39;)"><span class="ico">💊</span> Pharmacy</div>
+        <div class="sidebar-item" onclick="showPage(&#39;profile&#39;)"><span class="ico">👤</span> Profile</div>
+        <div class="sidebar-item" onclick="showPage(&#39;home&#39;)" style="margin-top:2rem"><span class="ico">🚪</span> Sign Out</div>
+      </div>
+    </div>
+    <div class="dash-content">
+      <div class="dash-header">
+        <div>
+          <h2>Good Morning, Nancy 🌿</h2>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:0.2rem">Monday, 28 April 2026</p>
+        </div>
+        <span class="greeting-badge">🏃 3 Day Streak</span>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-card">
+          <div class="v-icon">❤️</div>
+          <div class="v-label">Heart Rate</div>
+          <div class="v-val">72 bpm</div>
+          <div class="v-status v-normal">● Normal</div>
+        </div>
+        <div class="vital-card">
+          <div class="v-icon">🩺</div>
+          <div class="v-label">Blood Pressure</div>
+          <div class="v-val">118/76</div>
+          <div class="v-status v-normal">● Optimal</div>
+        </div>
+        <div class="vital-card">
+          <div class="v-icon">🫁</div>
+          <div class="v-label">SpO₂</div>
+          <div class="v-val">98%</div>
+          <div class="v-status v-normal">● Excellent</div>
+        </div>
+        <div class="vital-card">
+          <div class="v-icon">🌡️</div>
+          <div class="v-label">Temperature</div>
+          <div class="v-val">36.8°C</div>
+          <div class="v-status v-normal">● Normal</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="dash-card">
+          <h4>💊 Today's Medications</h4>
+          <div class="med-item">
+            <div class="med-dot"></div>
+            <div class="med-info">
+              <div class="med-name">Metformin 500mg</div>
+              <div class="med-time">8:00 AM · With breakfast</div>
+            </div>
+            <button class="med-btn" onclick="markMed(this)">Take</button>
+          </div>
+          <div class="med-item">
+            <div class="med-dot taken"></div>
+            <div class="med-info">
+              <div class="med-name">Vitamin D3</div>
+              <div class="med-time">9:00 AM · ✓ Taken</div>
+            </div>
+            <button class="med-btn" style="opacity:0.5" disabled="">Done</button>
+          </div>
+          <div class="med-item">
+            <div class="med-dot"></div>
+            <div class="med-info">
+              <div class="med-name">Lisinopril 10mg</div>
+              <div class="med-time">8:00 PM · With dinner</div>
+            </div>
+            <button class="med-btn" onclick="markMed(this)">Take</button>
+          </div>
+          <div class="med-item">
+            <div class="med-dot"></div>
+            <div class="med-info">
+              <div class="med-name">Omega-3 Capsule</div>
+              <div class="med-time">9:00 PM · After dinner</div>
+            </div>
+            <button class="med-btn" onclick="markMed(this)">Take</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h4>🏃 Weekly Activity</h4>
+          <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.8rem">
+            <span style="font-size:1.8rem;font-weight:700;color:var(--green)">6,240</span>
+            <span style="color:var(--muted);font-size:0.85rem">/ 8,000 steps today</span>
+          </div>
+          <div class="activity-bar" id="activityBar"><div class="a-bar" style="height:56%" title="5200 steps"></div><div class="a-bar" style="height:87%" title="8100 steps"></div><div class="a-bar" style="height:69%" title="6400 steps"></div><div class="a-bar" style="height:100%" title="9300 steps"></div><div class="a-bar" style="height:84%" title="7800 steps"></div><div class="a-bar" style="height:45%" title="4200 steps"></div><div class="a-bar today" style="height:67%" title="6240 steps"></div></div>
+          <div class="a-label" id="activityLabel"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div style="margin-top:0.8rem;font-size:0.82rem;color:var(--muted)">🔥 1,420 kcal burned this week</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h4>📅 Upcoming Appointments</h4>
+        <div class="appt-item">
+          <div class="appt-time">10:30<br>AM</div>
+          <div class="appt-info">
+            <div class="appt-name">Dr. Priya Mehta</div>
+            <div class="appt-type">Cardiologist · Video Call</div>
+          </div>
+          <button class="appt-action" onclick="showToast(&#39;Joining video call...&#39;)">Join</button>
+        </div>
+        <div class="appt-item">
+          <div class="appt-time">03:00<br>PM</div>
+          <div class="appt-info">
+            <div class="appt-name">Dr. Rajan Patel</div>
+            <div class="appt-type">Dermatologist · In-Person</div>
+          </div>
+          <button class="appt-action" onclick="showToast(&#39;Directions opened!&#39;)">Directions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: APPOINTMENTS
+═══════════════════════════════════ -->
+<div class="page" id="page-appointments">
+  <div class="appt-page">
+    <h2>Book an Appointment</h2>
+    <p style="color:var(--muted)">Schedule with a specialist at your convenience</p>
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="appt-name" placeholder="Nancy Sharma" value="Nancy Sharma">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="appt-phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Specialization</label>
+          <select id="appt-spec">
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+            <option>Neurologist</option>
+            <option>Orthopedic</option>
+            <option>General Physician</option>
+            <option>Gynecologist</option>
+            <option>Pediatrician</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Doctor</label>
+          <select id="appt-doc">
+            <option>Dr. Priya Mehta</option>
+            <option>Dr. Rajan Patel</option>
+            <option>Dr. Anjali Singh</option>
+            <option>Dr. Vikram Rao</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="appt-date" min="2026-04-28">
+        </div>
+        <div class="form-group">
+          <label>Time Slot</label>
+          <select id="appt-time">
+            <option>09:00 AM</option>
+            <option>10:30 AM</option>
+            <option>12:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:30 PM</option>
+            <option>05:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Consultation Type</label>
+          <select id="appt-type">
+            <option>Video Call</option>
+            <option>In-Person</option>
+            <option>Chat Consultation</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label>Reason / Symptoms</label>
+          <textarea id="appt-reason" placeholder="Brief description of your concern..."></textarea>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="bookAppointment()">Confirm Appointment →</button>
+    </div>
+
+    <div class="appt-list">
+      <h3>Your Appointments</h3>
+      <div id="appointments-list">
+    <div class="appt-list-item">
+      <div class="date-badge">30<br>Apr</div>
+      <div class="appt-details">
+        <div class="doc">Dr. Priya Mehta · Cardiologist</div>
+        <div class="spec">10:30 AM · Video Call</div>
+      </div>
+      <span class="status-badge status-confirmed">✓ Confirmed</span>
+      <button class="delete-btn" onclick="deleteAppt(0)">Cancel</button>
+    </div>
+  
+    <div class="appt-list-item">
+      <div class="date-badge">02<br>May</div>
+      <div class="appt-details">
+        <div class="doc">Dr. Rajan Patel · Dermatologist</div>
+        <div class="spec">03:00 PM · In-Person</div>
+      </div>
+      <span class="status-badge status-confirmed">✓ Confirmed</span>
+      <button class="delete-btn" onclick="deleteAppt(1)">Cancel</button>
+    </div>
+  
+    <div class="appt-list-item">
+      <div class="date-badge">30<br>Apr</div>
+      <div class="appt-details">
+        <div class="doc">Dr. Priya Mehta · Orthopedic</div>
+        <div class="spec">09:00 AM · In-Person</div>
+      </div>
+      <span class="status-badge status-pending">⏳ Pending</span>
+      <button class="delete-btn" onclick="deleteAppt(2)">Cancel</button>
+    </div>
+  </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: RECORDS
+═══════════════════════════════════ -->
+<div class="page" id="page-records">
+  <div class="records-page">
+    <h2>Medical Records</h2>
+    <div class="upload-zone" onclick="showToast(&#39;📂 File upload dialog opened!&#39;)">
+      <div class="ico">📁</div>
+      <p>Drag &amp; drop files or <span>click to upload</span></p>
+      <p style="font-size:0.78rem;margin-top:0.4rem">Supports PDF, JPG, PNG, DOCX</p>
+    </div>
+    <div class="records-tabs">
+      <button class="tab-btn" onclick="filterRecords(&#39;all&#39;, this)">All Records</button>
+      <button class="tab-btn active" onclick="filterRecords(&#39;Lab Report&#39;, this)">Lab Reports</button>
+      <button class="tab-btn" onclick="filterRecords(&#39;Prescription&#39;, this)">Prescriptions</button>
+      <button class="tab-btn" onclick="filterRecords(&#39;Scan&#39;, this)">Scans &amp; Imaging</button>
+      <button class="tab-btn" onclick="filterRecords(&#39;Vaccination&#39;, this)">Vaccinations</button>
+    </div>
+    <div class="records-grid" id="records-grid">
+    <div class="record-card" onclick="openModal(&#39;Complete Blood Count&#39;,&#39;&lt;p style=\&#39;color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem\&#39;&gt;Apr 10, 2026 · Dr. Priya Mehta&lt;/p&gt;&lt;div class=\&#39;health-tag\&#39; style=\&#39;margin-bottom:1rem\&#39;&gt;Lab Report&lt;/div&gt;&lt;p&gt;Hemoglobin: 12.8 g/dL, WBC: 7.2 K/µL, Platelets: 210 K/µL — All within normal range.&lt;/p&gt;&#39;)">
+      <span class="record-type">Lab Report</span>
+      <div class="record-title">Complete Blood Count</div>
+      <div class="record-date">📅 Apr 10, 2026</div>
+      <div class="record-doc">👨‍⚕️ Dr. Priya Mehta</div>
+    </div>
+  
+    <div class="record-card" onclick="openModal(&#39;Lipid Profile&#39;,&#39;&lt;p style=\&#39;color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem\&#39;&gt;Feb 20, 2026 · Dr. Priya Mehta&lt;/p&gt;&lt;div class=\&#39;health-tag\&#39; style=\&#39;margin-bottom:1rem\&#39;&gt;Lab Report&lt;/div&gt;&lt;p&gt;Total Cholesterol: 185 mg/dL. LDL: 110 mg/dL. HDL: 52 mg/dL. Triglycerides: 140 mg/dL.&lt;/p&gt;&#39;)">
+      <span class="record-type">Lab Report</span>
+      <div class="record-title">Lipid Profile</div>
+      <div class="record-date">📅 Feb 20, 2026</div>
+      <div class="record-doc">👨‍⚕️ Dr. Priya Mehta</div>
+    </div>
+  
+    <div class="record-card" onclick="openModal(&#39;HbA1c Test&#39;,&#39;&lt;p style=\&#39;color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem\&#39;&gt;Nov 25, 2025 · Dr. Anjali Singh&lt;/p&gt;&lt;div class=\&#39;health-tag\&#39; style=\&#39;margin-bottom:1rem\&#39;&gt;Lab Report&lt;/div&gt;&lt;p&gt;HbA1c: 6.8% — Pre-diabetic range. Continue lifestyle modifications and medication.&lt;/p&gt;&#39;)">
+      <span class="record-type">Lab Report</span>
+      <div class="record-title">HbA1c Test</div>
+      <div class="record-date">📅 Nov 25, 2025</div>
+      <div class="record-doc">👨‍⚕️ Dr. Anjali Singh</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: AI CHECKER
+═══════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="ai-page">
+    <h2>🤖 AI Symptom Checker</h2>
+    <p style="color:var(--muted);margin-bottom:1rem">Describe your symptoms and get intelligent health insights</p>
+    <div style="font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;color:var(--muted)">Quick symptom select:</div>
+    <div class="symptom-chips">
+      <div class="chip" onclick="addSymptom(&#39;Headache&#39;)">Headache</div>
+      <div class="chip" onclick="addSymptom(&#39;Fever&#39;)">Fever</div>
+      <div class="chip" onclick="addSymptom(&#39;Cough&#39;)">Cough</div>
+      <div class="chip" onclick="addSymptom(&#39;Chest Pain&#39;)">Chest Pain</div>
+      <div class="chip" onclick="addSymptom(&#39;Fatigue&#39;)">Fatigue</div>
+      <div class="chip" onclick="addSymptom(&#39;Nausea&#39;)">Nausea</div>
+      <div class="chip" onclick="addSymptom(&#39;Back Pain&#39;)">Back Pain</div>
+      <div class="chip" onclick="addSymptom(&#39;Shortness of breath&#39;)">Shortness of breath</div>
+      <div class="chip" onclick="addSymptom(&#39;Dizziness&#39;)">Dizziness</div>
+      <div class="chip" onclick="addSymptom(&#39;Sore throat&#39;)">Sore throat</div>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg bot">👋 Hello! I'm VitalCare AI. Tell me what symptoms you're experiencing and I'll help assess them. Remember, this is not a substitute for professional medical advice.</div>
+    <div class="chat-msg user">Headache</div><div class="chat-msg bot">Headaches can have many causes including tension, dehydration, or migraine. Try resting in a dark room, staying hydrated, and taking OTC pain relief. If severe or recurring, consult a neurologist.</div><div class="chat-msg user">Chest Pain</div><div class="chat-msg bot">⚠️ Chest pain can be serious. If accompanied by shortness of breath, arm pain, or sweating, seek emergency care immediately. Could be cardiac, musculoskeletal, or acid reflux.</div></div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Type your symptoms here..." onkeydown="if(event.key===&#39;Enter&#39;)sendMessage()">
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> This AI checker provides general information only. Always consult a qualified medical professional for diagnosis and treatment.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: PHARMACY
+═══════════════════════════════════ -->
+<div class="page" id="page-pharmacy">
+  <div class="pharm-page">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <h2 style="margin:0">Online Pharmacy</h2>
+      <button class="btn-primary" onclick="showCart()" style="font-size:0.9rem;padding:0.55rem 1.2rem">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <div class="search-bar">
+      <input class="search-input" id="pharmSearch" placeholder="Search medicines, vitamins..." oninput="searchMeds()">
+      <button class="search-btn" onclick="searchMeds()">Search</button>
+    </div>
+    <div class="meds-grid" id="medsGrid">
+    <div class="med-card">
+      <div class="med-emoji">💊</div>
+      <div class="category">Pain Relief</div>
+      <h4>Paracetamol 500mg</h4>
+      <p class="desc">Effective for fever and mild to moderate pain relief.</p>
+      <div class="price-row">
+        <span class="price">₹45</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🍊</div>
+      <div class="category">Supplements</div>
+      <h4>Vitamin C 1000mg</h4>
+      <p class="desc">Boosts immunity and acts as an antioxidant.</p>
+      <div class="price-row">
+        <span class="price">₹180</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🫙</div>
+      <div class="category">Digestive</div>
+      <h4>Omeprazole 20mg</h4>
+      <p class="desc">Reduces stomach acid for heartburn and GERD.</p>
+      <div class="price-row">
+        <span class="price">₹95</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🌸</div>
+      <div class="category">Allergy</div>
+      <h4>Cetirizine 10mg</h4>
+      <p class="desc">Non-drowsy antihistamine for allergy relief.</p>
+      <div class="price-row">
+        <span class="price">₹60</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">☀️</div>
+      <div class="category">Supplements</div>
+      <h4>Vitamin D3 60K IU</h4>
+      <p class="desc">Weekly dose for Vitamin D deficiency correction.</p>
+      <div class="price-row">
+        <span class="price">₹220</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🐟</div>
+      <div class="category">Supplements</div>
+      <h4>Omega-3 Fish Oil</h4>
+      <p class="desc">Supports heart health and reduces inflammation.</p>
+      <div class="price-row">
+        <span class="price">₹350</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">💉</div>
+      <div class="category">Diabetes</div>
+      <h4>Metformin 500mg</h4>
+      <p class="desc">First-line medication for Type 2 diabetes management.</p>
+      <div class="price-row">
+        <span class="price">₹75</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🔵</div>
+      <div class="category">Pain Relief</div>
+      <h4>Ibuprofen 400mg</h4>
+      <p class="desc">Anti-inflammatory for pain, fever, and swelling.</p>
+      <div class="price-row">
+        <span class="price">₹55</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  
+    <div class="med-card">
+      <div class="med-emoji">🟢</div>
+      <div class="category">Antibiotic</div>
+      <h4>Azithromycin 500mg</h4>
+      <p class="desc">Broad-spectrum antibiotic for bacterial infections.</p>
+      <div class="price-row">
+        <span class="price">₹120</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE: PROFILE
+═══════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-page">
+    <h2>Health Profile</h2>
+    <div class="profile-header" id="profile-header-area">
+    <div class="profile-avatar" style="font-size:1.8rem;font-weight:700;color:var(--green)">Ny</div>
+    <div class="profile-info">
+      <h3>Nancy yadav</h3>
+      <p>📍 Location not set · Patient since Apr 2026</p>
+      <p style="margin-top:0.4rem">📧 8371nancy@gmail.com · 📱 9076048770</p>
+    </div>
+    <button class="edit-profile-btn" onclick="openEditModal()">✏️ Edit Profile</button></div>
+    <div class="profile-sections" id="profile-sections-area">
+    <div class="profile-section">
+      <h4>🧬 Personal Details</h4>
+      <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-val">6 November 2005</span></div>
+      <div class="info-row"><span class="info-label">Age</span><span class="info-val">20 years</span></div>
+      <div class="info-row"><span class="info-label">Gender</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">Blood Group</span><span class="info-val">O+</span></div>
+      <div class="info-row"><span class="info-label">Height</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">Weight</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">BMI</span><span class="info-val">—</span></div>
+    </div>
+    <div class="profile-section">
+      <h4>📋 Account Info</h4>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val" style="word-break:break-all">8371nancy@gmail.com</span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">9076048770</span></div>
+      <div class="info-row"><span class="info-label">City</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">Member since</span><span class="info-val">Apr 2026</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="openPasswordModal()">🔒 Change Password</button>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h4>🚨 Emergency Contact</h4>
+      <div class="info-row"><span class="info-label">Name</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">Relation</span><span class="info-val">—</span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">—</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="showToast(&#39;📞 Calling emergency contact...&#39;)">📞 Call Now</button>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h4>⚙️ Health Stats</h4>
+      <div class="info-row"><span class="info-label">Heart Rate</span><span class="info-val" style="color:var(--green)">72 bpm ●</span></div>
+      <div class="info-row"><span class="info-label">Blood Pressure</span><span class="info-val" style="color:var(--green)">118/76 ●</span></div>
+      <div class="info-row"><span class="info-label">SpO₂</span><span class="info-val" style="color:var(--green)">98% ●</span></div>
+      <div class="info-row"><span class="info-label">Steps Today</span><span class="info-val">6,240</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="showPage(&#39;dashboard&#39;)">📊 Full Dashboard</button>
+      </div>
+    </div></div>
+    <div style="margin-top:1.5rem;text-align:center">
+      <button class="delete-btn" style="padding:0.55rem 1.4rem;font-size:0.88rem;border-radius:16px" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  AUTH SYSTEM
+// ══════════════════════════════════════
+
+// Seed demo account
+const DEMO = { name:'Nancy Sharma', email:'demo@vitalcare.com', password:'health123', phone:'+91 98765 43210', dob:'2003-03-15', blood:'O+', gender:'Female', height:'162', weight:'58', city:'Pune, Maharashtra', joined:'Jan 2024', emergency:{ name:'Ravi Sharma', relation:'Father', phone:'+91 99887 65432' } };
+if (!localStorage.getItem('vc_users')) {
+  localStorage.setItem('vc_users', JSON.stringify({ [DEMO.email]: DEMO }));
+}
+
+let currentUser = null;
+
+function getUsers() { return JSON.parse(localStorage.getItem('vc_users') || '{}'); }
+function saveUsers(u) { localStorage.setItem('vc_users', JSON.stringify(u)); }
+
+function loadSession() {
+  const s = localStorage.getItem('vc_session');
+  if (s) {
+    const users = getUsers();
+    if (users[s]) { currentUser = users[s]; showApp(); return; }
+  }
+  showAuthOverlay();
+}
+
+function showAuthOverlay() {
+  document.getElementById('authOverlay').style.display = 'flex';
+  document.getElementById('nav-auth-area').innerHTML = `<button class="nav-cta" onclick="openAuth()">Sign In →</button>`;
+}
+
+function showApp() {
+  document.getElementById('authOverlay').style.display = 'none';
+  updateNavUser();
+  showPage('home');
+}
+
+function openAuth() {
+  document.getElementById('authOverlay').style.display = 'flex';
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('reg-error').style.display = 'none';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-password').value;
+  const users = getUsers();
+  const err   = document.getElementById('login-error');
+  if (users[email] && users[email].password === pass) {
+    currentUser = users[email];
+    localStorage.setItem('vc_session', email);
+    err.style.display = 'none';
+    showApp();
+    showToast('👋 Welcome back, ' + currentUser.name.split(' ')[0] + '!');
+  } else {
+    err.style.display = 'block';
+  }
+}
+
+function doRegister() {
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const dob   = document.getElementById('reg-dob').value;
+  const blood = document.getElementById('reg-blood').value;
+  const pass  = document.getElementById('reg-password').value;
+  const err   = document.getElementById('reg-error');
+  if (!name || !email || !phone || !dob || !blood || pass.length < 6) {
+    err.textContent = 'Please fill all fields. Password must be at least 6 characters.';
+    err.style.display = 'block'; return;
+  }
+  const users = getUsers();
+  if (users[email]) {
+    err.textContent = 'An account with this email already exists. Please sign in.';
+    err.style.display = 'block'; return;
+  }
+  const newUser = { name, email, password: pass, phone, dob, blood, gender: '', height: '', weight: '', city: '', joined: new Date().toLocaleDateString('en-IN', {month:'short', year:'numeric'}), emergency:{ name:'', relation:'', phone:'' } };
+  users[email] = newUser;
+  saveUsers(users);
+  currentUser = newUser;
+  localStorage.setItem('vc_session', email);
+  err.style.display = 'none';
+  showApp();
+  showToast('🎉 Account created! Welcome, ' + name.split(' ')[0] + '!');
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('vc_session');
+  showAuthOverlay();
+  showToast('👋 Signed out successfully');
+}
+
+function updateNavUser() {
+  if (!currentUser) return;
+  const initials = currentUser.name.split(' ').map(n => n[0]).join('').slice(0,2);
+  document.getElementById('nav-auth-area').innerHTML = `
+    <div class="nav-user-row" onclick="showPage('profile')">
+      <div class="nav-avatar">${initials}</div>
+      <span class="nav-user-name">${currentUser.name.split(' ')[0]}</span>
+    </div>`;
+}
+
+// ══════════════════════════════════════
+//  PROFILE RENDER + EDIT
+// ══════════════════════════════════════
+function renderProfile() {
+  if (!currentUser) return;
+  const u = currentUser;
+  const age = u.dob ? Math.floor((Date.now() - new Date(u.dob)) / (365.25*24*60*60*1000)) : '—';
+  const bmi = (u.height && u.weight) ? (u.weight / ((u.height/100)**2)).toFixed(1) : '—';
+  const bmiLabel = bmi !== '—' ? (bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obese') : '';
+  const initials = u.name.split(' ').map(n => n[0]).join('').slice(0,2);
+
+  document.getElementById('profile-header-area').innerHTML = `
+    <div class="profile-avatar" style="font-size:1.8rem;font-weight:700;color:var(--green)">${initials}</div>
+    <div class="profile-info">
+      <h3>${u.name}</h3>
+      <p>📍 ${u.city || 'Location not set'} · Patient since ${u.joined || '—'}</p>
+      <p style="margin-top:0.4rem">📧 ${u.email} · 📱 ${u.phone || '—'}</p>
+    </div>
+    <button class="edit-profile-btn" onclick="openEditModal()">✏️ Edit Profile</button>`;
+
+  document.getElementById('profile-sections-area').innerHTML = `
+    <div class="profile-section">
+      <h4>🧬 Personal Details</h4>
+      <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-val">${u.dob ? new Date(u.dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Age</span><span class="info-val">${age} years</span></div>
+      <div class="info-row"><span class="info-label">Gender</span><span class="info-val">${u.gender || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Blood Group</span><span class="info-val">${u.blood || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Height</span><span class="info-val">${u.height ? u.height+' cm' : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Weight</span><span class="info-val">${u.weight ? u.weight+' kg' : '—'}</span></div>
+      <div class="info-row"><span class="info-label">BMI</span><span class="info-val">${bmi}${bmiLabel ? ' ('+bmiLabel+')' : ''}</span></div>
+    </div>
+    <div class="profile-section">
+      <h4>📋 Account Info</h4>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val" style="word-break:break-all">${u.email}</span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">${u.phone || '—'}</span></div>
+      <div class="info-row"><span class="info-label">City</span><span class="info-val">${u.city || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Member since</span><span class="info-val">${u.joined || '—'}</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="openPasswordModal()">🔒 Change Password</button>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h4>🚨 Emergency Contact</h4>
+      <div class="info-row"><span class="info-label">Name</span><span class="info-val">${u.emergency?.name || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Relation</span><span class="info-val">${u.emergency?.relation || '—'}</span></div>
+      <div class="info-row"><span class="info-label">Phone</span><span class="info-val">${u.emergency?.phone || '—'}</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="showToast('📞 Calling emergency contact...')">📞 Call Now</button>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h4>⚙️ Health Stats</h4>
+      <div class="info-row"><span class="info-label">Heart Rate</span><span class="info-val" style="color:var(--green)">72 bpm ●</span></div>
+      <div class="info-row"><span class="info-label">Blood Pressure</span><span class="info-val" style="color:var(--green)">118/76 ●</span></div>
+      <div class="info-row"><span class="info-label">SpO₂</span><span class="info-val" style="color:var(--green)">98% ●</span></div>
+      <div class="info-row"><span class="info-label">Steps Today</span><span class="info-val">6,240</span></div>
+      <div style="margin-top:1rem">
+        <button class="submit-btn" style="padding:0.5rem 1.2rem;font-size:0.85rem" onclick="showPage('dashboard')">📊 Full Dashboard</button>
+      </div>
+    </div>`;
+}
+
+function openEditModal() {
+  const u = currentUser;
+  openModal('✏️ Edit Profile', `
+    <div class="edit-grid">
+      <div class="form-group"><label>Full Name</label><input id="e-name" value="${u.name||''}"/></div>
+      <div class="form-group"><label>Phone</label><input id="e-phone" value="${u.phone||''}"/></div>
+      <div class="form-group"><label>City</label><input id="e-city" value="${u.city||''}"/></div>
+      <div class="form-group"><label>Gender</label>
+        <select id="e-gender">
+          <option ${u.gender==='Female'?'selected':''}>Female</option>
+          <option ${u.gender==='Male'?'selected':''}>Male</option>
+          <option ${u.gender==='Other'?'selected':''}>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Height (cm)</label><input id="e-height" type="number" value="${u.height||''}"/></div>
+      <div class="form-group"><label>Weight (kg)</label><input id="e-weight" type="number" value="${u.weight||''}"/></div>
+      <div class="form-group"><label>Emergency Contact Name</label><input id="e-ecname" value="${u.emergency?.name||''}"/></div>
+      <div class="form-group"><label>Relation</label><input id="e-ecrel" value="${u.emergency?.relation||''}"/></div>
+      <div class="form-group edit-full"><label>Emergency Phone</label><input id="e-ecphone" value="${u.emergency?.phone||''}"/></div>
+    </div>
+    <button class="submit-btn" style="margin-top:1rem;width:100%" onclick="saveEdit()">Save Changes ✓</button>
+  `);
+}
+
+function saveEdit() {
+  const users = getUsers();
+  currentUser.name   = document.getElementById('e-name').value.trim() || currentUser.name;
+  currentUser.phone  = document.getElementById('e-phone').value.trim();
+  currentUser.city   = document.getElementById('e-city').value.trim();
+  currentUser.gender = document.getElementById('e-gender').value;
+  currentUser.height = document.getElementById('e-height').value;
+  currentUser.weight = document.getElementById('e-weight').value;
+  currentUser.emergency = {
+    name:     document.getElementById('e-ecname').value.trim(),
+    relation: document.getElementById('e-ecrel').value.trim(),
+    phone:    document.getElementById('e-ecphone').value.trim(),
+  };
+  users[currentUser.email] = currentUser;
+  saveUsers(users);
+  closeModal();
+  updateNavUser();
+  renderProfile();
+  showToast('✅ Profile updated successfully!');
+}
+
+function openPasswordModal() {
+  openModal('🔒 Change Password', `
+    <div class="auth-form" style="gap:0.8rem">
+      <div class="form-group"><label>Current Password</label><input type="password" id="pw-old" placeholder="Current password"/></div>
+      <div class="form-group"><label>New Password</label><input type="password" id="pw-new" placeholder="Min 6 characters"/></div>
+      <div class="form-group"><label>Confirm New Password</label><input type="password" id="pw-confirm" placeholder="Repeat new password"/></div>
+      <div class="auth-error" id="pw-error" style="display:none">Passwords don't match or current password is wrong.</div>
+      <button class="submit-btn" onclick="changePassword()">Update Password</button>
+    </div>`);
+}
+
+function changePassword() {
+  const old = document.getElementById('pw-old').value;
+  const nw  = document.getElementById('pw-new').value;
+  const cf  = document.getElementById('pw-confirm').value;
+  const err = document.getElementById('pw-error');
+  if (old !== currentUser.password || nw.length < 6 || nw !== cf) {
+    err.textContent = nw !== cf ? 'New passwords do not match.' : 'Current password is incorrect or new password too short.';
+    err.style.display = 'block'; return;
+  }
+  const users = getUsers();
+  currentUser.password = nw;
+  users[currentUser.email] = currentUser;
+  saveUsers(users);
+  closeModal();
+  showToast('🔒 Password changed successfully!');
+}
+
+// ══════════════════════════════════════
+//  PAGE ROUTING
+// ══════════════════════════════════════
+function showPage(name) {
+  if (!currentUser && name !== 'home') { openAuth(); return; }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'dashboard') initActivity();
+  if (name === 'records') renderRecords('all');
+  if (name === 'pharmacy') renderMeds();
+  if (name === 'appointments') renderAppointments();
+  if (name === 'profile') renderProfile();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+// ── MODAL ──
+function openModal(title, body) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// ── DASHBOARD ACTIVITY ──
+function initActivity() {
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const steps = [5200, 8100, 6400, 9300, 7800, 4200, 6240];
+  const max = Math.max(...steps);
+  const bar = document.getElementById('activityBar');
+  const lbl = document.getElementById('activityLabel');
+  if (!bar) return;
+  bar.innerHTML = steps.map((s,i) =>
+    `<div class="a-bar${i===6?' today':''}" style="height:${Math.round(s/max*100)}%" title="${s} steps"></div>`
+  ).join('');
+  lbl.innerHTML = days.map(d => `<span>${d}</span>`).join('');
+}
+
+function markMed(btn) {
+  const item = btn.closest('.med-item');
+  const dot = item.querySelector('.med-dot');
+  dot.classList.add('taken');
+  const info = item.querySelector('.med-time');
+  info.textContent = info.textContent.split('·')[0] + '· ✓ Taken';
+  btn.textContent = 'Done';
+  btn.style.opacity = '0.5';
+  btn.disabled = true;
+  showToast('✅ Medication marked as taken!');
+}
+
+// ── APPOINTMENTS ──
+let appointments = [
+  { name: 'Nancy Sharma', doc: 'Dr. Priya Mehta', spec: 'Cardiologist', date: '2026-04-30', time: '10:30 AM', type: 'Video Call', status: 'confirmed' },
+  { name: 'Nancy Sharma', doc: 'Dr. Rajan Patel', spec: 'Dermatologist', date: '2026-05-02', time: '03:00 PM', type: 'In-Person', status: 'confirmed' },
+];
+
+function renderAppointments() {
+  const container = document.getElementById('appointments-list');
+  if (!container) return;
+  if (appointments.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:2rem">No appointments yet. Book one above!</p>';
+    return;
+  }
+  container.innerHTML = appointments.map((a, i) => `
+    <div class="appt-list-item">
+      <div class="date-badge">${a.date.slice(8)}<br/>${monthShort(a.date)}</div>
+      <div class="appt-details">
+        <div class="doc">${a.doc} · ${a.spec}</div>
+        <div class="spec">${a.time} · ${a.type}</div>
+      </div>
+      <span class="status-badge ${a.status==='confirmed'?'status-confirmed':'status-pending'}">${a.status==='confirmed'?'✓ Confirmed':'⏳ Pending'}</span>
+      <button class="delete-btn" onclick="deleteAppt(${i})">Cancel</button>
+    </div>
+  `).join('');
+}
+function monthShort(d) { return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(d.slice(5,7))-1]; }
+
+function bookAppointment() {
+  const name = document.getElementById('appt-name').value;
+  const doc = document.getElementById('appt-doc').value;
+  const spec = document.getElementById('appt-spec').value;
+  const date = document.getElementById('appt-date').value;
+  const time = document.getElementById('appt-time').value;
+  const type = document.getElementById('appt-type').value;
+  if (!date) { showToast('⚠️ Please select a date'); return; }
+  appointments.push({ name, doc, spec, date, time, type, status: 'pending' });
+  renderAppointments();
+  showToast('📅 Appointment booked successfully!');
+  document.getElementById('appt-date').value = '';
+}
+
+function deleteAppt(i) {
+  appointments.splice(i, 1);
+  renderAppointments();
+  showToast('🗑️ Appointment cancelled');
+}
+
+// ── RECORDS ──
+const records = [
+  { type: 'Lab Report', title: 'Complete Blood Count', date: 'Apr 10, 2026', doc: 'Dr. Priya Mehta', detail: 'Hemoglobin: 12.8 g/dL, WBC: 7.2 K/µL, Platelets: 210 K/µL — All within normal range.' },
+  { type: 'Prescription', title: 'Diabetes Medication', date: 'Mar 28, 2026', doc: 'Dr. Anjali Singh', detail: 'Metformin 500mg twice daily. Lisinopril 10mg once at night.' },
+  { type: 'Scan', title: 'Chest X-Ray', date: 'Mar 5, 2026', doc: 'Dr. Vikram Rao', detail: 'No active consolidation. Heart size normal. Lungs clear.' },
+  { type: 'Lab Report', title: 'Lipid Profile', date: 'Feb 20, 2026', doc: 'Dr. Priya Mehta', detail: 'Total Cholesterol: 185 mg/dL. LDL: 110 mg/dL. HDL: 52 mg/dL. Triglycerides: 140 mg/dL.' },
+  { type: 'Vaccination', title: 'COVID-19 Booster', date: 'Jan 15, 2026', doc: 'City Health Center', detail: 'Covishield booster dose administered. Next due: Jan 2027.' },
+  { type: 'Prescription', title: 'Vitamin D3 Supplement', date: 'Jan 5, 2026', doc: 'Dr. Anjali Singh', detail: 'Vitamin D3 60,000 IU once a week for 12 weeks. Recheck levels after.' },
+  { type: 'Scan', title: 'Abdominal Ultrasound', date: 'Dec 10, 2025', doc: 'Dr. Rajan Patel', detail: 'Liver, spleen, kidneys appear normal. No abnormalities detected.' },
+  { type: 'Lab Report', title: 'HbA1c Test', date: 'Nov 25, 2025', doc: 'Dr. Anjali Singh', detail: 'HbA1c: 6.8% — Pre-diabetic range. Continue lifestyle modifications and medication.' },
+  { type: 'Vaccination', title: 'Flu Shot 2025', date: 'Oct 1, 2025', doc: 'City Health Center', detail: 'Seasonal influenza vaccine administered. Valid for 2025-26 season.' },
+];
+
+function renderRecords(filter) {
+  const grid = document.getElementById('records-grid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? records : records.filter(r => r.type === filter);
+  grid.innerHTML = filtered.map(r => `
+    <div class="record-card" onclick="openModal('${r.title}','<p style=\\'color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem\\'>${r.date} · ${r.doc}</p><div class=\\'health-tag\\' style=\\'margin-bottom:1rem\\'>${r.type}</div><p>${r.detail}</p>')">
+      <span class="record-type">${r.type}</span>
+      <div class="record-title">${r.title}</div>
+      <div class="record-date">📅 ${r.date}</div>
+      <div class="record-doc">👨‍⚕️ ${r.doc}</div>
+    </div>
+  `).join('');
+}
+function filterRecords(type, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRecords(type);
+}
+
+// ── AI SYMPTOM CHECKER ──
+const aiResponses = {
+  'headache': 'Headaches can have many causes including tension, dehydration, or migraine. Try resting in a dark room, staying hydrated, and taking OTC pain relief. If severe or recurring, consult a neurologist.',
+  'fever': 'Fever is often a sign your body is fighting an infection. Stay hydrated, rest, and take antipyretics. Seek medical attention if fever exceeds 103°F/39.4°C or lasts more than 3 days.',
+  'cough': 'A cough may indicate a viral infection, allergy, or respiratory issue. Stay hydrated, use honey with warm water, and avoid irritants. If persistent (>2 weeks) or with blood, see a doctor.',
+  'chest pain': '⚠️ Chest pain can be serious. If accompanied by shortness of breath, arm pain, or sweating, seek emergency care immediately. Could be cardiac, musculoskeletal, or acid reflux.',
+  'fatigue': 'Fatigue may result from poor sleep, anemia, thyroid issues, or infections. Ensure 7-8 hours of sleep, eat balanced meals, and exercise regularly. Persistent fatigue warrants blood tests.',
+  'nausea': 'Nausea can be caused by gastritis, food poisoning, or motion sickness. Try small bland meals (BRAT diet), ginger tea, and stay hydrated. See a doctor if it persists or includes vomiting blood.',
+  'back pain': 'Back pain is often muscular due to posture or strain. Apply ice/heat, gentle stretching, and OTC pain relief. Seek help if pain radiates to legs, or is accompanied by bladder/bowel issues.',
+  'shortness of breath': '⚠️ Shortness of breath can indicate asthma, anxiety, heart issues, or anemia. If sudden and severe, seek emergency help. Otherwise consult a pulmonologist or cardiologist.',
+  'dizziness': 'Dizziness may be caused by dehydration, low blood pressure, inner ear issues, or anxiety. Sit down, hydrate, and avoid sudden movements. Consult a doctor if frequent.',
+  'sore throat': 'Sore throat is commonly viral (common cold) or bacterial (strep). Gargle warm salt water, stay hydrated, and use lozenges. If severe or with white patches, see a doctor for antibiotics.',
+};
+
+function addSymptom(s) {
+  document.getElementById('chatInput').value = s;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const box = document.getElementById('chatBox');
+  const msg = input.value.trim();
+  if (!msg) return;
+  box.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  input.value = '';
+  box.scrollTop = box.scrollHeight;
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let reply, found = false;
+    for (const [key, val] of Object.entries(aiResponses)) {
+      if (lower.includes(key)) { reply = val; found = true; break; }
+    }
+    if (!found) reply = `Thank you for sharing. Based on your description of "${msg}", I recommend monitoring your symptoms. If they worsen, please consult a doctor. Would you like to book an appointment?`;
+    box.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 800);
+}
+
+// ── PHARMACY ──
+const medications = [
+  { name: 'Paracetamol 500mg', category: 'Pain Relief', desc: 'Effective for fever and mild to moderate pain relief.', price: '₹45', emoji: '💊' },
+  { name: 'Vitamin C 1000mg', category: 'Supplements', desc: 'Boosts immunity and acts as an antioxidant.', price: '₹180', emoji: '🍊' },
+  { name: 'Omeprazole 20mg', category: 'Digestive', desc: 'Reduces stomach acid for heartburn and GERD.', price: '₹95', emoji: '🫙' },
+  { name: 'Cetirizine 10mg', category: 'Allergy', desc: 'Non-drowsy antihistamine for allergy relief.', price: '₹60', emoji: '🌸' },
+  { name: 'Vitamin D3 60K IU', category: 'Supplements', desc: 'Weekly dose for Vitamin D deficiency correction.', price: '₹220', emoji: '☀️' },
+  { name: 'Omega-3 Fish Oil', category: 'Supplements', desc: 'Supports heart health and reduces inflammation.', price: '₹350', emoji: '🐟' },
+  { name: 'Metformin 500mg', category: 'Diabetes', desc: 'First-line medication for Type 2 diabetes management.', price: '₹75', emoji: '💉' },
+  { name: 'Ibuprofen 400mg', category: 'Pain Relief', desc: 'Anti-inflammatory for pain, fever, and swelling.', price: '₹55', emoji: '🔵' },
+  { name: 'Azithromycin 500mg', category: 'Antibiotic', desc: 'Broad-spectrum antibiotic for bacterial infections.', price: '₹120', emoji: '🟢' },
+];
+
+let cart = 0;
+let filteredMeds = [...medications];
+
+function renderMeds() {
+  const grid = document.getElementById('medsGrid');
+  if (!grid) return;
+  grid.innerHTML = filteredMeds.map((m) => `
+    <div class="med-card">
+      <div class="med-emoji">${m.emoji}</div>
+      <div class="category">${m.category}</div>
+      <h4>${m.name}</h4>
+      <p class="desc">${m.desc}</p>
+      <div class="price-row">
+        <span class="price">${m.price}</span>
+        <button class="add-cart" onclick="addToCart(this)">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(btn) {
+  cart++;
+  document.getElementById('cartCount').textContent = cart;
+  btn.textContent = '✓ Added';
+  btn.style.background = 'var(--green-light)';
+  showToast('🛒 Added to cart!');
+  setTimeout(() => { btn.textContent = 'Add to Cart'; btn.style.background = ''; }, 2000);
+}
+
+function searchMeds() {
+  const q = document.getElementById('pharmSearch').value.toLowerCase();
+  filteredMeds = medications.filter(m => m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
+  renderMeds();
+}
+
+function showCart() {
+  if (cart === 0) { showToast('🛒 Your cart is empty'); return; }
+  openModal('🛒 Your Cart', `<p>You have <strong>${cart} item(s)</strong> in your cart.</p><br/><button class="submit-btn" onclick="closeModal();showToast('✅ Order placed! Delivery in 2-4 hours.')">Checkout & Order</button>`);
+}
+
+// ── INIT ──
+document.getElementById('appt-date').min = new Date().toISOString().split('T')[0];
+loadSession();
+</script>
+
+
+</body></html>
